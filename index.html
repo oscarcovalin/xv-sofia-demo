@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sofía · Mis XV años (Demo)</title>
+    <meta
+      name="description"
+      content="Invitación digital interactiva de XV años (demo): sobre con sello de cera, música, calendario, itinerario, álbum fotográfico y pase RSVP con QR."
+    />
+    <meta property="og:title" content="Mis XV años · Sofía" />
+    <meta
+      property="og:description"
+      content="20 de marzo de 2027 · Una invitación especial para ti."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oscarcovalin.github.io/xv-sofia-demo/" />
+    <meta property="og:image" content="https://oscarcovalin.github.io/xv-sofia-demo/assets/img/gala-hacienda-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1400" />
+    <meta property="og:image:height" content="932" />
+    <meta name="theme-color" content="#390915" />
+
+    <!-- Tipografías editoriales: serif, caligráfica y sans limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=MonteCarlo&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css?v=6" />
+    <link rel="stylesheet" href="css/base.css?v=6" />
+    <link rel="stylesheet" href="css/envelope.css?v=6" />
+    <link rel="stylesheet" href="css/sections.css?v=6" />
+    <link rel="stylesheet" href="css/motion.css?v=6" />
+
+    <!-- Librerías diferidas (no bloquean el primer pintado) -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"
+    ></script>
+    <script defer src="js/config.js?v=6"></script>
+    <script defer src="js/app.js?v=6"></script>
+    <script defer src="js/motion.js?v=6"></script>
+  </head>
+  <body class="envelope-locked">
+    <a class="skip-link" href="#bienvenidos">Saltar al contenido</a>
+
+    <!-- Nota discreta visible solo en pantallas de escritorio -->
+    <aside class="desktop-hint" aria-label="Nota del demo">
+      <strong>Demo interactivo · XV años</strong>
+      <span>Prueba añadir <code>?invitado=Laura&amp;pases=6</code> a la URL para ver un pase personalizado.</span>
+    </aside>
+
+    <!-- Sobre interactivo de apertura -->
+    <div
+      id="envelope"
+      class="envelope"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sobre de invitación de XV años"
+    >
+      <div class="envelope__veil" aria-hidden="true"></div>
+
+      <!-- Pliegues del cuerpo del sobre -->
+      <svg
+        class="envelope__folds"
+        viewBox="0 0 430 900"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 0 L215 430 L430 0"
+          fill="none"
+          stroke="rgba(240,207,151,0.22)"
+          stroke-width="1"
+        />
+        <path
+          d="M0 900 L185 450 L0 0"
+          fill="rgba(24,3,9,0.18)"
+        />
+        <path
+          d="M430 900 L245 450 L430 0"
+          fill="rgba(24,3,9,0.22)"
+        />
+        <path
+          d="M0 900 L215 470 L430 900"
+          fill="rgba(42,6,15,0.26)"
+          stroke="rgba(240,207,151,0.16)"
+          stroke-width="1"
+        />
+      </svg>
+
+      <!-- Solapa superior animada -->
+      <svg
+        class="envelope__flap"
+        viewBox="0 0 430 460"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polygon points="0,0 430,0 215,435" fill="#4f0f1f" />
+        <polyline
+          points="0,0 215,435 430,0"
+          fill="none"
+          stroke="rgba(240,207,151,0.34)"
+          stroke-width="1.2"
+        />
+      </svg>
+
+      <div class="envelope__inner-frame" aria-hidden="true"></div>
+
+      <div class="envelope__content">
+        <p class="envelope__monogram">XV</p>
+        <p class="envelope__label" id="env-tipo">MIS QUINCE AÑOS</p>
+        <p class="envelope__name" id="env-nombre">Sofía</p>
+        <p class="envelope__date" id="env-fecha">20 · MARZO · 2027</p>
+      </div>
+
+      <div class="envelope__seal-wrap">
+        <button
+          id="open-envelope-btn"
+          class="wax-seal"
+          type="button"
+          aria-label="Abrir invitación de XV años"
+        >
+          <span class="wax-seal__disc" aria-hidden="true">
+            <span class="wax-seal__ring">
+              <span class="wax-seal__text">XV</span>
+            </span>
+          </span>
+        </button>
+        <p class="envelope__prompt">Toca el sello para abrir</p>
+      </div>
+
+      <div class="envelope__footer">
+        <p class="envelope__guest" id="env-invitado">Para: Familia invitada</p>
+        <p class="envelope__invite-line">Quiero celebrar este sueño contigo</p>
+        <p class="envelope__sub">Una invitación para ti</p>
+      </div>
+    </div>
+
+    <!-- Contenedor principal en formato columna móvil -->
+    <div class="phone-shell">
+      <!-- Fondo satinado fijo -->
+      <div class="satin-backdrop" aria-hidden="true">
+        <img
+          id="satin-bg"
+          class="satin-backdrop__img"
+          src="assets/img/satin-wine.jpg"
+          alt=""
+          width="800"
+          height="1200"
+        />
+        <div class="satin-backdrop__veil"></div>
+      </div>
+
+      <main class="invitation-main" id="contenido-principal">
+        <!-- 1. HERO -->
+        <header id="inicio" class="hero">
+          <div class="hero__media">
+            <img
+              id="hero-img"
+              class="hero__img"
+              src="assets/img/gala-hacienda-hero.jpg"
+              alt="Sofía con vestido rojo de quinceañera frente a la hacienda bajo un cielo azul"
+              width="1400"
+              height="932"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero__scrim" aria-hidden="true"></div>
+
+          <div class="hero__top">
+            <span class="hero__xv" aria-hidden="true">XV</span>
+            <p class="hero__tagline" id="hero-frase">Una noche para soñar</p>
+          </div>
+
+          <div class="hero__content">
+            <p class="hero__eyebrow" id="hero-tipo">MIS QUINCE AÑOS</p>
+            <h1 class="hero__title" id="hero-nombre">Sofía</h1>
+            <p class="hero__date" id="hero-fecha">20 · MARZO · 2027</p>
+            <a class="hero__scroll" href="#bienvenidos">
+              Descubre mi invitación
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- 2. BIENVENIDA -->
+        <section id="bienvenidos" class="section section--translucent opening">
+          <img class="floral-accent floral-accent--edge-right" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+          <div class="reveal">
+            <p class="eyebrow" id="bienvenida-etiqueta">UN SUEÑO HECHO REALIDAD</p>
+            <h2 class="section-title" id="bienvenida-titulo">
+              Hay momentos que brillan para siempre.
+            </h2>
+            <div class="ornament" aria-hidden="true">
+              <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M12 1c2.5 3.6 5.8 5.2 10 6-4.2.8-7.5 2.4-10 6-2.5-3.6-5.8-5.2-10-6 4.2-.8 7.5-2.4 10-6Z" />
+              </svg>
+            </div>
+            <p class="body-copy" id="bienvenida-parrafo"></p>
+            <p class="opening__signature">
+              Con cariño,
+              <strong id="bienvenida-firma">Sofía</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- Interludio cinematográfico 1 (horizontal: vestido rojo + caballo) -->
+        <div class="photo-band photo-band--full reveal">
+          <figure class="photo-frame photo-frame--full photo-frame--landscape">
+            <img
+              id="foto-interludio-1"
+              class="photo-frame__img"
+              src="assets/img/gala-caballo-cola.jpg"
+              alt="Sofía con vestido rojo de larga cola junto a un caballo tordillo"
+              width="1400"
+              height="932"
+              loading="lazy"
+            />
+            <figcaption class="photo-frame__caption" id="caption-interludio-1">
+              Un sueño que empieza hoy
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 3. FAMILIA -->
+        <section id="familia" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow" id="familia-etiqueta">QUIENES HACEN POSIBLE ESTE SUEÑO</p>
+            <h2 class="section-title" id="familia-titulo">Con el amor de mi familia</h2>
+            <div class="family__group">
+              <h3 class="family__role">Mis padres</h3>
+              <div id="lista-padres"></div>
+            </div>
+            <div class="family__group">
+              <h3 class="family__role">Mis padrinos</h3>
+              <div id="lista-padrinos"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onda superior del panel vino de fecha y calendario -->
+        <svg class="wave-divider" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,18 C125,38 300,2 430,22 L430,38 L0,38 Z" fill="#681023" />
+        </svg>
+
+        <!-- 4. FECHA Y CALENDARIO -->
+        <section id="fecha" class="section section--social-panel">
+          <img class="floral-accent floral-accent--edge-right" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+          <img class="floral-accent floral-accent--bl floral-accent--sm" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+          <div class="reveal">
+            <p class="eyebrow" id="calendario-etiqueta">RESERVA ESTE DÍA PARA MÍ</p>
+            <h2 class="section-title" id="calendario-titulo">Una fecha, mil emociones</h2>
+            <div class="fecha-split" aria-label="Fecha de la celebración">
+              <span class="fecha-split__side" id="fecha-dow">SÁBADO</span>
+              <span class="fecha-split__num" id="fecha-num">20</span>
+              <span class="fecha-split__side" id="fecha-mes">MARZO</span>
+            </div>
+            <p class="fecha-split__year" id="fecha-anio">2027</p>
+
+            <div class="calendar-card" aria-label="Calendario del evento">
+              <div class="calendar-card__head">
+                <span class="calendar-card__month" id="cal-mes">marzo</span>
+                <span class="calendar-card__year" id="cal-anio">2027</span>
+              </div>
+              <div class="calendar-grid" id="cal-grid"></div>
+            </div>
+
+            <p class="body-copy" id="calendario-desc">
+              El día en que celebraré mis quince años.
+            </p>
+            <div class="calendar-actions">
+              <a
+                id="btn-gcal"
+                class="btn-pill btn-pill--cream"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Calendar
+              </a>
+              <button id="btn-ics" class="btn-pill" type="button">
+                Apple Calendar (.ics)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onda inferior de fecha -->
+        <svg class="wave-divider wave-divider--bottom" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L430,0 L430,14 C315,38 115,2 0,24 Z" fill="#681023" />
+        </svg>
+
+        <!-- Onda superior del panel oscuro de cuenta regresiva -->
+        <svg class="wave-divider" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,22 C110,4 320,40 430,14 L430,38 L0,38 Z" fill="#390915" />
+        </svg>
+
+        <!-- 5. CUENTA REGRESIVA -->
+        <section id="cuenta-regresiva" class="section section--wine-panel">
+          <div class="reveal">
+            <p class="eyebrow">CADA VEZ FALTA MENOS</p>
+            <h2 class="section-title">Contando los días para verte</h2>
+            <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+              <div class="countdown-cell">
+                <span class="countdown-cell__value" id="cd-dias">00</span>
+                <span class="countdown-cell__label">Días</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-cell__value" id="cd-horas">00</span>
+                <span class="countdown-cell__label">Horas</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-cell__value" id="cd-min">00</span>
+                <span class="countdown-cell__label">Minutos</span>
+              </div>
+              <div class="countdown-cell">
+                <span class="countdown-cell__value" id="cd-seg">00</span>
+                <span class="countdown-cell__label">Segundos</span>
+              </div>
+            </div>
+            <p class="countdown-done" id="countdown-done" hidden>¡Hoy celebramos mis XV años!</p>
+          </div>
+        </section>
+
+        <!-- Onda inferior -->
+        <svg class="wave-divider wave-divider--bottom" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L430,0 L430,16 C310,38 120,2 0,24 Z" fill="#390915" />
+        </svg>
+
+        <!-- Interludio retrato 2 (vertical: humo ámbar) -->
+        <div class="photo-band reveal">
+          <figure class="photo-frame photo-frame--portrait">
+            <img
+              id="foto-interludio-2"
+              class="photo-frame__img"
+              src="assets/img/vaquera-humo-ambar.jpg"
+              alt="Retrato de Sofía con vestido color café y humo ámbar dorado"
+              width="799"
+              height="1200"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <!-- 6. UBICACIONES -->
+        <section id="ubicaciones" class="section section--translucent">
+          <img class="floral-accent floral-accent--edge-left" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+          <div class="reveal">
+            <p class="eyebrow">LOS LUGARES DONDE CELEBRAREMOS</p>
+            <h2 class="section-title">Nos vemos aquí</h2>
+          </div>
+          <div class="venues-stack" id="venues-stack"></div>
+        </section>
+
+        <!-- Interludio cinematográfico 3 (horizontal: lago + caballo) -->
+        <div class="photo-band photo-band--full reveal">
+          <figure class="photo-frame photo-frame--full photo-frame--landscape">
+            <img
+              id="foto-interludio-3"
+              class="photo-frame__img"
+              src="assets/img/gala-caballo-lago.jpg"
+              alt="Sofía con vestido rojo y caballo tordillo sobre muelle frente al lago"
+              width="1400"
+              height="932"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <!-- 7. ITINERARIO -->
+        <section id="itinerario" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow">ASÍ CELEBRAREMOS</p>
+            <h2 class="section-title">Un día para recordar</h2>
+          </div>
+          <ol class="timeline" id="timeline-list"></ol>
+        </section>
+
+        <!-- Onda superior de vestimenta -->
+        <svg class="wave-divider" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,18 C135,40 300,2 430,22 L430,38 L0,38 Z" fill="#390915" />
+        </svg>
+
+        <!-- 8. CÓDIGO DE VESTIMENTA -->
+        <section id="vestimenta" class="section section--wine-panel">
+          <div class="reveal">
+            <p class="eyebrow" id="vest-etiqueta">CÓDIGO DE VESTIMENTA</p>
+            <h2 class="section-title" id="vest-titulo">Elegancia en cada detalle</h2>
+            <p class="dress__style" id="vest-estilo">Formal</p>
+
+            <!-- Ilustración minimalista de vestido de noche y tiara en línea dorada -->
+            <svg class="dress__svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <!-- Tiara -->
+              <path
+                d="M72 34 L79 24 L90 31 L101 24 L108 34 Z"
+                stroke="#f0cf97"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <circle cx="90" cy="23" r="2.2" fill="#f0cf97" />
+              <!-- Escote y torso -->
+              <path
+                d="M74 52 C80 61, 100 61, 106 52"
+                stroke="#f0cf97"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M78 60 L72 78 L90 88 L108 78 L102 60"
+                stroke="#f0cf97"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <!-- Falda amplia de XV años -->
+              <path
+                d="M72 78 C54 102, 42 128, 36 150 C66 159, 114 159, 144 150 C138 128, 126 102, 108 78"
+                stroke="#f0cf97"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <!-- Pliegues suaves -->
+              <path d="M84 85 C77 110, 72 132, 68 154" stroke="#f0cf97" stroke-width="0.9" opacity="0.55" />
+              <path d="M90 88 L90 156" stroke="#f0cf97" stroke-width="0.9" opacity="0.55" />
+              <path d="M96 85 C103 110, 108 132, 112 154" stroke="#f0cf97" stroke-width="0.9" opacity="0.55" />
+              <path d="M52 121 C76 128, 104 128, 128 121" stroke="#f0cf97" stroke-width="0.9" opacity="0.45" />
+              <!-- Destellos sutiles -->
+              <path d="M36 74 Q42 74 42 68 Q42 74 48 74 Q42 74 42 80 Q42 74 36 74 Z" stroke="#f0cf97" stroke-width="1" />
+              <path d="M132 62 Q137 62 137 57 Q137 62 142 62 Q137 62 137 67 Q137 62 132 62 Z" stroke="#f0cf97" stroke-width="1" />
+            </svg>
+
+            <p class="dress__primary" id="vest-principal">Vestido largo o traje formal.</p>
+            <p class="dress__note" id="vest-secundaria"></p>
+            <div class="palette-swatches" id="vest-tonos" aria-label="Tonos sugeridos"></div>
+          </div>
+          <img class="floral-accent floral-accent--br" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+        </section>
+
+        <!-- Onda inferior de vestimenta -->
+        <svg class="wave-divider wave-divider--bottom" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L430,0 L430,20 C310,2 125,38 0,16 Z" fill="#390915" />
+        </svg>
+
+        <!-- 9. REGALOS -->
+        <section id="regalos" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow" id="regalos-etiqueta">DETALLES CON CARIÑO</p>
+            <h2 class="section-title" id="regalos-titulo">Tu presencia es mi mejor regalo</h2>
+            <p class="body-copy" id="regalos-subtitulo"></p>
+          </div>
+
+          <div class="gifts-list">
+            <!-- Mesa de regalos -->
+            <article class="gift-block reveal">
+              <div class="gift-block__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="8" width="18" height="4" rx="1" />
+                  <path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+                  <path d="M12 8c-2 0-4.5-1.2-4.5-3S9 2.5 10.5 3.5 12 8 12 8Zm0 0c2 0 4.5-1.2 4.5-3S15 2.5 13.5 3.5 12 8 12 8Z" />
+                </svg>
+              </div>
+              <h3 class="gift-block__title">Mesa de regalos</h3>
+              <p class="gift-block__meta" id="regalo-mesa-meta">Liverpool · Evento 51309081 (demo)</p>
+              <a
+                id="regalo-mesa-link"
+                class="btn-pill btn-pill--cream"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver mesa de regalos
+              </a>
+            </article>
+
+            <!-- Lluvia de sobres -->
+            <article class="gift-block reveal">
+              <div class="gift-block__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="6" width="18" height="12" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </div>
+              <h3 class="gift-block__title">Lluvia de sobres</h3>
+              <p class="gift-block__meta" id="regalo-sobres"></p>
+            </article>
+
+            <!-- Transferencia con acordeón -->
+            <article class="gift-block reveal">
+              <div class="gift-block__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2.5" y="5" width="19" height="14" rx="2" />
+                  <path d="M2.5 10h19M7 15h4" />
+                </svg>
+              </div>
+              <h3 class="gift-block__title">Datos para transferencia</h3>
+              <p class="gift-block__meta">Consulta los datos bancarios de demostración.</p>
+              <button
+                id="bank-toggle-btn"
+                class="btn-pill bank-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="bank-panel"
+              >
+                Ver datos bancarios
+              </button>
+              <div id="bank-panel" class="bank-panel" role="region" aria-label="Datos bancarios">
+                <div class="bank-panel__inner">
+                  <div class="bank-card">
+                    <p class="bank-card__row" id="bank-banco">Banco de demostración</p>
+                    <p class="bank-card__owner" id="bank-titular">Titular de demostración</p>
+                    <p class="bank-card__row" id="bank-label">CLABE interbancaria · datos de demostración</p>
+                    <p class="bank-card__number" id="bank-numero">0121 8001 2345 6789 01</p>
+                    <button id="copy-bank-btn" class="btn-pill btn-pill--wine" type="button">
+                      Copiar cuenta
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Interludio retrato 4 (vertical: humo dorado) -->
+        <div class="photo-band reveal">
+          <figure class="photo-frame photo-frame--portrait">
+            <img
+              id="foto-interludio-4"
+              class="photo-frame__img"
+              src="assets/img/vaquera-humo-dorado.jpg"
+              alt="Retrato de Sofía rodeada de humo dorado frente a la montaña"
+              width="799"
+              height="1200"
+              loading="lazy"
+            />
+            <figcaption class="photo-frame__caption" id="caption-interludio-4">
+              Un recuerdo para siempre
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 10. ÁLBUM Y CARRUSEL -->
+        <section id="album" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow">INSTANTES DE UN SUEÑO</p>
+            <h2 class="section-title">Mi álbum</h2>
+          </div>
+
+          <div class="album-stage reveal" id="album-stage">
+            <div class="album-viewport">
+              <button
+                id="album-open-lightbox"
+                class="album-slide-btn"
+                type="button"
+                aria-label="Ampliar fotografía del álbum"
+              >
+                <img
+                  id="album-current-img"
+                  src="assets/img/gala-caballo-cola.jpg"
+                  alt=""
+                  width="1400"
+                  height="932"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+            <p class="album-caption" id="album-caption"></p>
+            <div class="album-progress" aria-hidden="true">
+              <div class="album-progress__fill" id="album-progress-fill"></div>
+            </div>
+            <div class="album-controls">
+              <button id="album-prev" class="album-arrow" type="button" aria-label="Foto anterior">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <span class="album-counter" id="album-counter" aria-live="polite">01 / 10</span>
+              <button id="album-next" class="album-arrow" type="button" aria-label="Siguiente foto">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+            <p class="album-hint">Toca la fotografía para verla completa</p>
+          </div>
+        </section>
+
+        <!-- Onda superior del bloque de hashtag -->
+        <svg class="wave-divider" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,18 C115,38 310,0 430,22 L430,38 L0,38 Z" fill="#681023" />
+        </svg>
+
+        <!-- 11. HASHTAG -->
+        <section id="hashtag" class="section section--social-panel">
+          <div class="reveal">
+            <p class="eyebrow">RECUERDOS PARA COMPARTIR</p>
+            <h2 class="section-title">Comparte los recuerdos</h2>
+            <p class="social__tag" id="social-tag">#XVSofía2027</p>
+            <div class="social-actions">
+              <button id="copy-tag-btn" class="btn-pill" type="button">Copiar hashtag</button>
+              <a
+                id="social-link"
+                class="btn-pill btn-pill--cream"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver en Instagram
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onda inferior del bloque de hashtag -->
+        <svg class="wave-divider wave-divider--bottom" viewBox="0 0 430 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L430,0 L430,16 C315,38 115,2 0,24 Z" fill="#681023" />
+        </svg>
+
+        <!-- 12. BUENOS DESEOS -->
+        <section id="deseos" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow">PALABRAS QUE SE QUEDAN</p>
+            <h2 class="section-title">
+              Déjame un <span class="script-accent" style="font-size:1.35em;">buen deseo</span>
+            </h2>
+          </div>
+
+          <form id="wishes-form" class="form-stack reveal" novalidate>
+            <div class="field">
+              <label class="field__label" for="wish-name">Tu nombre</label>
+              <input
+                id="wish-name"
+                class="field__input"
+                type="text"
+                placeholder="Escribe tu nombre"
+                autocomplete="name"
+                maxlength="80"
+                required
+              />
+              <p class="field__error" id="wish-name-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="wish-msg">Tu mensaje para mí</label>
+              <textarea
+                id="wish-msg"
+                class="field__textarea"
+                placeholder="Escribe aquí tu buen deseo..."
+                maxlength="400"
+                required
+              ></textarea>
+              <p class="field__error" id="wish-msg-err" role="alert"></p>
+            </div>
+
+            <button class="btn-pill btn-pill--gold" type="submit">
+              Preparar mi mensaje
+            </button>
+            <p class="form-note">Tu mensaje se abrirá listo para enviar por WhatsApp (modo demo).</p>
+          </form>
+        </section>
+
+        <!-- 13. INFORMACIÓN IMPORTANTE -->
+        <section id="informacion" class="section section--translucent">
+          <div class="reveal">
+            <p class="eyebrow" id="info-etiqueta">UN DETALLE IMPORTANTE</p>
+            <h2 class="section-title" id="info-titulo">Para disfrutar la celebración</h2>
+            <ul class="info-list" id="info-list"></ul>
+          </div>
+        </section>
+
+        <!-- 14. RSVP PERSONALIZADO Y PASE QR -->
+        <section id="confirmacion" class="section section--translucent">
+          <img class="floral-accent floral-accent--edge-right" src="assets/img/floral-corner.png" alt="" width="640" height="640" loading="lazy" />
+          <div class="rsvp-card reveal">
+            <p class="rsvp-card__eyebrow">Favor de confirmar asistencia</p>
+            <div class="ornament" aria-hidden="true" style="color:var(--gold-dark); margin-bottom:14px;">
+              <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M12 1c2.5 3.6 5.8 5.2 10 6-4.2.8-7.5 2.4-10 6-2.5-3.6-5.8-5.2-10-6 4.2-.8 7.5-2.4 10-6Z" />
+              </svg>
+            </div>
+            <p class="rsvp-card__for">Invitación para</p>
+            <h2 class="rsvp-card__guest" id="rsvp-guest">Familia invitada</h2>
+            <p class="rsvp-card__pass-pill" id="rsvp-pass-pill">Pase para 4 personas</p>
+
+            <form id="rsvp-form" novalidate>
+              <fieldset class="rsvp-fieldset">
+                <legend class="rsvp-legend">Confirmo que:</legend>
+                <div class="radio-row">
+                  <label class="radio-option">
+                    <input type="radio" name="asistencia" value="si" checked />
+                    <span>Asistiré</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="asistencia" value="no" />
+                    <span>No asistiré</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="rsvp-count-wrap" id="rsvp-count-wrap">
+                <label class="field__label field__label--dark" for="rsvp-count">
+                  Personas que asistirán
+                </label>
+                <select id="rsvp-count" class="field__select" style="margin-top:6px;"></select>
+              </div>
+
+              <button id="rsvp-submit-btn" class="btn-pill btn-pill--wine" style="width:100%;" type="submit">
+                Confirmar asistencia
+              </button>
+              <p class="rsvp-deadline" id="rsvp-deadline">
+                Favor de confirmar antes del 5 de marzo de 2027 (demo).
+              </p>
+            </form>
+
+            <!-- Vista del pase confirmado con QR -->
+            <div id="pass-result" class="pass-result" hidden aria-live="polite">
+              <p class="pass-status" id="pass-status"></p>
+              <p class="pass-detail" id="pass-detail"></p>
+              <div class="qr-box" id="qr-box" hidden>
+                <div id="qr-svg-host" aria-label="Código QR del pase de acceso"></div>
+                <span class="qr-code-label" id="qr-code-label"></span>
+              </div>
+              <div class="pass-actions">
+                <a
+                  id="pass-wa-btn"
+                  class="btn-pill btn-pill--wine"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Enviar aviso por WhatsApp
+                </a>
+                <button id="pass-reset-btn" class="btn-pill btn-pill--ghost-dark" type="button">
+                  Editar confirmación
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interludio final 5 (caballo de cerca) -->
+        <div class="photo-band reveal">
+          <figure class="photo-frame photo-frame--landscape">
+            <img
+              id="foto-interludio-5"
+              class="photo-frame__img"
+              src="assets/img/caballo-retrato.jpg"
+              alt="Sofía acariciando con ternura a su caballo blanco"
+              width="1400"
+              height="933"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <!-- 15. CIERRE -->
+        <section class="section ending">
+          <div class="reveal" style="position:relative; z-index:2;">
+            <p class="eyebrow">UNA NOCHE PARA ATESORAR</p>
+            <p class="ending__quote">Gracias por ser parte de mi gran sueño.</p>
+            <svg class="ending__heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.7-9.4-9.3C1.1 7.6 3.5 4.2 7 4.2c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.5 0 5.9 3.4 4.4 7-1.9 4.6-9.4 9.3-9.4 9.3Z" />
+            </svg>
+            <p class="ending__name" id="ending-nombre">Sofía</p>
+            <p class="ending__date" id="ending-fecha">20 · 03 · 2027</p>
+            <img
+              class="ending__bouquet"
+              src="assets/img/floral-bouquet.png"
+              alt="Ramo floral en tonos vino, marfil y dorado"
+              width="640"
+              height="640"
+              loading="lazy"
+            />
+          </div>
+        </section>
+      </main>
+
+      <!-- PIE DE PÁGINA -->
+      <footer class="site-footer">
+        <p class="site-footer__brand" id="footer-brand">
+          DEMO INTERACTIVO · INVITACIÓN DIGITAL XV AÑOS
+        </p>
+        <div class="site-footer__actions">
+          <a class="btn-pill" href="#inicio">Volver al inicio</a>
+          <button id="replay-envelope-btn" class="btn-pill btn-pill--cream" type="button">
+            Ver sobre de nuevo
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal Lightbox del álbum -->
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Visor de fotografía"
+      hidden
+    >
+      <div class="lightbox__frame">
+        <img id="lightbox-img" class="lightbox__img" alt="" />
+      </div>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+      <div class="lightbox__bar">
+        <button id="lb-prev" class="album-arrow" type="button" aria-label="Foto anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <span class="album-counter" id="lb-counter">01 / 10</span>
+        <button id="lb-close" class="btn-pill btn-pill--cream" type="button" style="min-height:44px; padding:8px 20px;">
+          Cerrar
+        </button>
+        <button id="lb-next" class="album-arrow" type="button" aria-label="Siguiente foto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Botón flotante de música -->
+    <button
+      id="music-toggle"
+      class="music-toggle"
+      type="button"
+      aria-label="Reproducir música"
+      aria-pressed="false"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <!-- Audio de fondo (cargado desde carpeta segura) -->
+    <audio id="bg-audio" src="assets/audio/musica.mp3" preload="metadata" loop></audio>
+
+    <!-- Toast de confirmación -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

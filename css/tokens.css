@@ -1,0 +1,52 @@
+/* Tokens visuales: paleta vino / borgoña / crema / dorado champán */
+:root {
+  --bg-outer: #20070f;
+  --bg-outer-glow: #3f0c1b;
+
+  --wine-deep: #390915;
+  --wine-mid: #570e20;
+  --wine-surface: #681023;
+  --wine-veil: rgba(54, 7, 17, 0.72);
+  --wine-veil-strong: rgba(42, 6, 15, 0.86);
+  --ruby: #9b203c;
+  --ruby-dark: #75152b;
+
+  --cream: #fff7ec;
+  --cream-soft: #f5e6d8;
+  --cream-muted: #e8cfc1;
+  --paper: #fff8f1;
+  --paper-alt: #f3e4d7;
+  --ink: #380d17;
+  --ink-muted: #6c3f49;
+
+  --gold-light: #f0cf97;
+  --gold: #c69a5c;
+  --gold-mid: #b28548;
+  --gold-dark: #7c5624;
+  --gold-line: rgba(240, 207, 151, 0.34);
+  --gold-line-soft: rgba(240, 207, 151, 0.18);
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "MonteCarlo", "Cormorant Garamond", cursive;
+  --font-body: "Jost", system-ui, -apple-system, sans-serif;
+
+  --shell-width: 430px;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 14px 14px;
+
+  --shadow-shell: 0 28px 90px rgba(0, 0, 0, 0.62);
+  --shadow-card: 0 14px 36px rgba(18, 2, 7, 0.36);
+  --shadow-btn: 0 8px 24px rgba(18, 2, 7, 0.32);
+
+  /* Curvas del sistema de movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --dur-fast: 160ms;
+  --dur-ui: 240ms;
+  --dur-panel: 420ms;
+}

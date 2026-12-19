@@ -1,0 +1,269 @@
+/* Sobre interactivo de entrada con sello de cera dorado */
+.envelope {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-width);
+  height: 100vh;
+  height: 100svh;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 58px 26px 46px;
+  overflow: hidden;
+  background-color: #480c1b;
+  background-image: url("../assets/img/envelope-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--cream);
+  opacity: 1;
+  transition:
+    opacity 720ms var(--ease-out),
+    transform 720ms var(--ease-out),
+    visibility 0s linear 720ms;
+}
+
+.envelope.is-open {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.03);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.envelope.is-hidden {
+  display: none;
+}
+
+/* Pliegues diagonales del sobre */
+.envelope__folds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.envelope__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(128, 22, 46, 0.28) 0%, rgba(36, 5, 13, 0.62) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Solapa superior animada */
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52%;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: transform 760ms var(--ease-in-out);
+  filter: drop-shadow(0 12px 24px rgba(10, 1, 4, 0.45));
+}
+
+.envelope.is-opening .envelope__flap {
+  transform: perspective(900px) rotateX(165deg);
+}
+
+.envelope__inner-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(240, 207, 151, 0.28);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.envelope__content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.envelope.is-opening .envelope__content {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+
+.envelope__monogram {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--gold-light);
+}
+
+.envelope__label {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.envelope__name {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(3.5rem, 14.5vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  padding-bottom: 6px;
+  color: var(--gold-light);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.envelope__date {
+  margin: 18px 0 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+/* Botón central del sello de cera dorado */
+.envelope__seal-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: auto 0;
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.envelope.is-opening .envelope__seal-wrap {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.wax-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 98px;
+  height: 98px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.wax-seal:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wax-seal:hover {
+    transform: scale(1.06);
+  }
+}
+
+.wax-seal__disc {
+  width: 98px;
+  height: 98px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #f7e1b5 0%, #d8ae6e 38%, #a6783a 76%, #7d5521 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 248, 224, 0.7),
+    inset 0 -5px 10px rgba(68, 41, 11, 0.55),
+    0 12px 28px rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 232, 184, 0.55);
+}
+
+.wax-seal__ring {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(92, 58, 17, 0.45);
+  box-shadow: inset 0 1px 2px rgba(255, 248, 220, 0.55);
+}
+
+.wax-seal__text {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #4f2f0d;
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.6);
+}
+
+.envelope__prompt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.envelope__footer {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  transition: opacity 380ms var(--ease-out);
+}
+
+.envelope.is-opening .envelope__footer {
+  opacity: 0;
+}
+
+.envelope__guest {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--cream);
+}
+
+.envelope__invite-line {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--cream-soft);
+}
+
+.envelope__sub {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope {
+    transition: opacity 260ms ease, visibility 0s linear 260ms;
+  }
+
+  .envelope.is-open {
+    transform: translateX(-50%);
+  }
+
+  .envelope__flap {
+    transition: none;
+  }
+}

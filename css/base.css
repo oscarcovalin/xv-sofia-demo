@@ -1,0 +1,526 @@
+/* Reset base, tipografía y marco móvil centrado */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-outer);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 50% 18%, var(--bg-outer-glow) 0%, var(--bg-outer) 58%, #150409 100%);
+  background-attachment: fixed;
+  color: var(--cream);
+  overflow-x: clip;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.envelope-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Cursor pointer en todos los controles habilitados */
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type="radio"],
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Foco visible de alto contraste */
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Contenedor tipo teléfono centrado en escritorio */
+.phone-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--shell-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--wine-deep);
+  box-shadow: var(--shadow-shell);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Fondo satinado fijo dentro del marco */
+.satin-backdrop {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-width);
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.satin-backdrop__img {
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.52;
+  transform: translate3d(0, 0, 0) scale(1.04);
+  will-change: transform;
+}
+
+.satin-backdrop__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(57, 9, 21, 0.72) 0%,
+      rgba(82, 13, 29, 0.62) 48%,
+      rgba(57, 9, 21, 0.82) 100%
+    );
+}
+
+.invitation-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Secciones */
+.section {
+  position: relative;
+  padding: 68px 26px;
+  text-align: center;
+}
+
+.section--wine-panel {
+  background: var(--wine-deep);
+  padding: 62px 26px;
+}
+
+.section--social-panel {
+  background: var(--wine-surface);
+  padding: 58px 26px;
+}
+
+.section--translucent {
+  background: linear-gradient(
+    180deg,
+    rgba(57, 9, 21, 0.36) 0%,
+    rgba(68, 10, 24, 0.54) 50%,
+    rgba(57, 9, 21, 0.4) 100%
+  );
+}
+
+/* Ondas SVG divisorias */
+.wave-divider {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.wave-divider--bottom {
+  margin-top: -1px;
+  margin-bottom: 0;
+}
+
+/* Tipografía editorial compartida */
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.section-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 7.6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.05;
+}
+
+.body-copy {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--cream-soft);
+}
+
+/* Ornamento divisor fino */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 168px;
+  margin: 0 auto 22px;
+  color: var(--gold-light);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.ornament svg {
+  width: 22px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* Esquinas y sprays florales en overlay sobre olas y bordes */
+.floral-accent {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  pointer-events: none;
+  opacity: 0.96;
+  z-index: 6;
+  user-select: none;
+  filter: drop-shadow(0 8px 18px rgba(10, 1, 4, 0.42));
+}
+
+.floral-accent--sm {
+  width: 142px;
+  height: 142px;
+}
+
+.floral-accent--br {
+  right: -26px;
+  bottom: -44px;
+}
+
+.floral-accent--bl {
+  left: -26px;
+  bottom: -44px;
+  transform: scaleX(-1);
+}
+
+.floral-accent--tr {
+  right: -26px;
+  top: -48px;
+  transform: scaleY(-1);
+}
+
+.floral-accent--tl {
+  left: -26px;
+  top: -48px;
+  transform: scale(-1, -1);
+}
+
+.floral-accent--edge-right {
+  right: -36px;
+  top: -38px;
+  width: 168px;
+  height: 168px;
+  transform: rotate(-18deg) scaleY(-1);
+}
+
+.floral-accent--edge-left {
+  left: -38px;
+  top: -30px;
+  width: 152px;
+  height: 152px;
+  transform: rotate(16deg) scale(-1, -1);
+}
+
+.floral-accent.is-swaying {
+  animation: floral-sway 7.5s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes floral-sway {
+  0% {
+    filter: drop-shadow(0 8px 18px rgba(10, 1, 4, 0.42));
+    opacity: 0.94;
+  }
+  100% {
+    filter: drop-shadow(0 12px 22px rgba(10, 1, 4, 0.52));
+    opacity: 1;
+  }
+}
+
+/* Botones */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-light);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-pill--cream {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-pill--gold {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--wine-deep);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-pill--ghost-dark {
+  border-color: rgba(124, 86, 36, 0.45);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.btn-pill--wine {
+  background: var(--wine-surface);
+  border-color: var(--wine-surface);
+  color: var(--cream);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-pill:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: var(--wine-deep);
+  }
+
+  .btn-pill--cream:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: var(--wine-deep);
+  }
+
+  .btn-pill--gold:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--wine-deep);
+  }
+
+  .btn-pill--ghost-dark:hover {
+    background: var(--wine-deep);
+    border-color: var(--wine-deep);
+    color: var(--cream);
+  }
+
+  .btn-pill--wine:hover {
+    background: var(--ruby);
+    border-color: var(--ruby);
+    color: var(--cream);
+  }
+}
+
+/* Estados iniciales para scroll-reveal (se desactivan sin JS o con reduced motion) */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 620ms var(--ease-out);
+}
+
+/* Toast accesible superior (no tapa botones inferiores ni sobre) */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  z-index: 1700;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(198, 154, 92, 0.55);
+  opacity: 0;
+  transform: translate(-50%, -14px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .satin-backdrop__img {
+    transform: none !important;
+  }
+
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-ready .reveal.is-visible {
+    transition: opacity 200ms ease;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Barra discreta en margen de escritorio (solo >= 900px) */
+.desktop-hint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .desktop-hint {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 210px;
+    color: var(--cream-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .desktop-hint strong {
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.66rem;
+  }
+
+  .desktop-hint code {
+    color: var(--cream);
+    font-size: 0.68rem;
+  }
+}
